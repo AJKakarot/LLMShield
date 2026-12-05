@@ -1,4 +1,4 @@
-# SentryGate - Phase 1 proof of concept.
+# LLMShield - Phase 1 proof of concept.
 #
 # The models are baked into the image at build time, so `docker compose run poc`
 # works with the network switched off. That matters: this is presented live.

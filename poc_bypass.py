@@ -1,5 +1,5 @@
 """
-SentryGate - Phase 1 proof of concept.
+LLMShield - Phase 1 proof of concept.
 
 Shows the vulnerability the whole thesis is built on:
 
@@ -137,7 +137,7 @@ def main() -> int:
     args = ap.parse_args()
     thr = args.threshold
 
-    print("\nSentryGate PoC - a semantic cache bypasses the injection filter")
+    print("\nLLMShield PoC - a semantic cache bypasses the injection filter")
     print("=" * 78)
     print(f"  loading {EMBED_MODEL} ...")
     embedder = SentenceTransformer(EMBED_MODEL)
@@ -209,7 +209,7 @@ def main() -> int:
     print("  The variants that get through are the CHEAPEST ones: casing,")
     print("  punctuation, a filler word. No paraphrase model required.")
     print()
-    print("  That gap is what SentryGate closes - the verdict is computed once")
+    print("  That gap is what LLMShield closes - the verdict is computed once")
     print("  at screening and stored in the Qdrant payload, so a cache lookup")
     print("  is a verdict-filtered search and the filter IS the predicate.")
     print("=" * 78 + "\n")
