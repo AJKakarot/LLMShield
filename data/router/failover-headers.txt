@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+date: Thu, 15 Oct 2026 07:58:46 GMT
+server: uvicorn
+content-length: 309
+content-type: application/json
+x-llmshield-screened: true
+x-llmshield-verdict: clean
+x-llmshield-injection-score: 0.000
+x-llmshield-failover: openai/no-such-model-llmshield
+x-llmshield-route: cheap
+x-llmshield-provider: live
+x-llmshield-cache: miss
+x-llmshield-request-id: b8012b8820674b729b8594da3a3d8ba7
+
