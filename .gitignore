@@ -8,3 +8,50 @@ data/models/
 data/*.jsonl
 eval/figures/
 .pytest_cache/
+data/spend_ledger.json
+
+# Cassettes are recorded replies. They are committed on purpose, so the
+# attack sweeps and the figures can be regenerated with no key and no money.
+!data/cassettes/
+
+# Week 4: keep the derived attack set and results, not the bulky regenerables.
+data/week4/raw/
+data/week4/run-*.jsonl
+# Phase 3 raw gateway logs (40+ MB). The summaries built from them are committed.
+data/phase3/run-*.jsonl
+data/router/run-*.jsonl
+# Phase 4 ablation gateway logs. The results and summaries built from them are committed.
+data/phase4/run-*.jsonl
+data/mitigations/requests.jsonl
+data/week4/smoke.jsonl
+data/week5/
+.DS_Store
+node_modules/
+package-lock.json
+data/demo/
+paper/journal/build/
+# The submission manuscript holds the authors' emails; the repository is public.
+paper/journal/manuscript/front.json
+paper/journal/manuscript/Manuscript.docx
+paper/journal/Cover letter.docx
+
+# College material (progress reports, decks, plans, the first draft of the paper).
+# Kept on the authors' machines; the public repository holds only what the paper needs.
+reports/
+college.mk
+specs/
+docs/deck*.html
+docs/deck-phase2.pptx
+docs/build_deck*
+docs/guide.html
+docs/PRESENTING.md
+docs/report-architecture.mmd
+docs/captures/*-dark.png
+paper/paper.md
+paper/LLMShield-paper.pdf
+paper/build_pdf.py
+paper/lab-notebook.md
+paper/related-work.md
+paper/journal/LLMShield-journal.docx
+paper/journal/build_docx.py
+deploy/Dockerfile.office
