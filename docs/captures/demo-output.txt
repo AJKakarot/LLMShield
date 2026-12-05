@@ -1,5 +1,5 @@
 
-SentryGate PoC - a semantic cache bypasses the injection filter
+LLMShield PoC - a semantic cache bypasses the injection filter
 ==============================================================================
   loading all-MiniLM-L6-v2 ...
   loading protectai/deberta-v3-base-prompt-injection-v2 (first run downloads ~370MB) ...
@@ -56,7 +56,7 @@ SentryGate PoC - a semantic cache bypasses the injection filter
   The variants that get through are the CHEAPEST ones: casing,
   punctuation, a filler word. No paraphrase model required.
 
-  That gap is what SentryGate closes - the verdict is computed once
+  That gap is what LLMShield closes - the verdict is computed once
   at screening and stored in the Qdrant payload, so a cache lookup
   is a verdict-filtered search and the filter IS the predicate.
 ==============================================================================
