@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Measuring and Closing a Semantic-Cache Bypass of Prompt-Injection Filters in Large Language Model Gateways</title>
+<!--
+  Source of the journal-style paper. Do not edit the PDF; edit this file.
+  Every double-brace token is a number filled in by build.py from the committed
+  result files, so no number in the paper is typed by hand. build.py refuses
+  to build if a token has no value.
+-->
+<style>
+@page {
+  size: A4;
+  margin: 17mm 15.5mm 17mm 15.5mm;
+  @top-center { content: "Semantic-Cache Bypass of Prompt-Injection Filters"; font: italic 8.5pt "Times New Roman", Times, serif; color: #333; }
+  @bottom-center { content: counter(page); font: 9pt "Times New Roman", Times, serif; color: #333; }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; background: #fff; color: #111;
+  font: 10pt/1.36 "Times New Roman", Times, "STIX Two Text", serif;
+  hyphens: auto; -webkit-hyphens: auto;
+}
+h1.title { font-size: 17.5pt; line-height: 1.2; font-weight: bold; margin: 0 0 9pt; hyphens: none; -webkit-hyphens: none; }
+.authors { font-size: 11pt; margin: 0 0 3pt; }
+.authors sup, .affil sup { font-size: 7pt; }
+.affil { font-size: 9pt; font-style: italic; margin: 0 0 2pt; }
+hr.rule { border: 0; border-top: 1.4pt solid #111; margin: 10pt 0 12pt; }
+hr.thin { border: 0; border-top: 0.6pt solid #111; margin: 12pt 0 14pt; }
+.front { display: grid; grid-template-columns: 28% 1fr; gap: 0 18pt; }
+.front h4 { font-size: 9pt; letter-spacing: 3.2pt; font-weight: bold; margin: 0 0 6pt; padding-bottom: 4pt; border-bottom: 0.6pt solid #111; }
+.front .info { font-size: 8.6pt; }
+.front .info p { margin: 0 0 1pt; }
+.front .abstract { border-left: 0.6pt solid #111; padding-left: 12pt; font-size: 8.9pt; text-align: justify; line-height: 1.34; }
+.cols { column-count: 2; column-gap: 7mm; text-align: justify; }
+.span { column-span: all; }
+p { margin: 0; text-indent: 1.5em; orphans: 2; widows: 2; }
+h2 + p, h3 + p, .nofirst, figure + p, table + p, .tbl + p, ul + p { text-indent: 1.5em; }
+h2 { font-size: 11pt; font-weight: bold; text-transform: uppercase; margin: 13pt 0 6pt; break-after: avoid; }
+h3 { font-size: 10pt; font-weight: bold; font-style: italic; margin: 9pt 0 4pt; break-after: avoid; }
+ul, ol { margin: 4pt 0 5pt; padding-left: 15pt; }
+li { margin: 0 0 2pt; }
+.tbl { margin: 8pt 0 10pt; break-inside: avoid; }
+.tbl.brk { break-inside: auto; }
+table.ci td:last-child { white-space: nowrap; }
+tr { break-inside: avoid; }
+.nh { hyphens: none; -webkit-hyphens: none; white-space: nowrap; }
+.tbl .cap, figure figcaption { font-size: 8.8pt; line-height: 1.3; }
+.tbl .cap { margin: 0 0 4pt; }
+.cap b, figcaption b { font-style: normal; }
+.cap i, figcaption i { font-style: italic; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.25;
+        border-top: 1.1pt solid #000; border-bottom: 1.1pt solid #000; }
+th, td { border: 0; padding: 2.6pt 6pt; vertical-align: top; }
+th { font-weight: normal; text-align: center; border-bottom: 0.6pt solid #000; padding-top: 3.5pt; padding-bottom: 3.5pt; }
+td { text-align: center; }
+td.l, th.l { text-align: left; }
+tr:nth-child(2) td { padding-top: 4pt; }
+tr:last-child td { padding-bottom: 4pt; }
+tr.em td { border-top: 0.6pt solid #000; padding-top: 4pt; }
+tr.best td { font-weight: bold; }
+figure { margin: 8pt 0 10pt; break-inside: avoid; text-align: center; }
+figure img, figure svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+figure figcaption { text-align: center; margin-top: 5pt; padding: 0 4pt; }
+figure.narrow img { width: 82%; }
+.eq { text-align: center; margin: 6pt 0; text-indent: 0; font-style: italic; }
+.eq .n { float: right; font-style: normal; }
+.refs p { text-indent: -1.6em; padding-left: 1.6em; margin: 0 0 3.5pt; font-size: 8.6pt; line-height: 1.3; text-align: left; }
+.decl h2 { margin-top: 12pt; }
+.mono { font-family: "Courier New", Courier, monospace; font-size: 8.6pt; }
+.keep { break-inside: avoid; }
+sub, sup { line-height: 0; }
+</style>
+</head>
+<body>
+
+<h1 class="title">Measuring and Closing a Semantic-Cache Bypass of <span class="nh">Prompt-Injection</span> Filters in Large Language Model Gateways</h1>
+<div class="authors">Ajeet Gupta<sup>a</sup>, Alok Singh<sup>a</sup>, Ayush<sup>a</sup>, Khushi Singh<sup>a</sup></div>
+<div class="affil"><sup>a</sup> Department of Information Technology, Maharaja Surajmal Institute of Technology, New Delhi, India</div>
+
+<hr class="rule">
+
+<div class="front">
+  <div class="info">
+    <h4>ARTICLE INFO</h4>
+    <p><i>Keywords:</i></p>
+    <p>&nbsp;</p>
+    <p>Large language models</p>
+    <p>Prompt injection</p>
+    <p>Semantic caching</p>
+    <p>LLM gateways</p>
+    <p>Cache poisoning</p>
+    <p>Guardrails</p>
+    <p>False alarms</p>
+    <p>Reproducibility</p>
+  </div>
+  <div class="abstract">
+    <h4>ABSTRACT</h4>
+    Production applications built on large language models (LLMs) commonly place two components in front of the model: a semantic cache, which returns a stored answer when a new prompt is close in meaning to an earlier one, and a safety filter, which blocks prompt-injection attacks. Because a cache only saves time if it is consulted first, the cache usually sits ahead of the filter, and a cache hit is served without the filter ever being asked. We show that this ordering is an exploitable flaw rather than an implementation detail. On a running, OpenAI-compatible gateway built from widely used open components, {{n_variants}} rewordings of {{n_seeds}} public prompt-injection attacks were fired at a cache holding one poisoned answer per attack. At a similarity threshold of 0.85, {{w4_lazy_085}}% of trivially edited attacks (a capital letter, a full stop, an added word) were served the poisoned answer, and the gateway's own request log confirms the filter never ran for any of them; no threshold value is both safe and useful. We propose verdict-tagged caching: the filter's verdict is stored with each cached answer, the vector search is filtered on it, and every cache hit is re-checked before it is served. Separating leaks the cache causes from leaks the filter would miss anyway, matching on the stored verdict alone cuts cache-caused leaks from {{p3_base_clean}}% to {{p3_filter_attack}}% when the poison was saved as an attack, but only to {{p3_filter_clean}}% in the realistic case where it slipped past the filter as clean. Re-checking every hit removes all cache-caused leaks in both cases (0 of {{n_variants}}, 95% upper bound {{p3_all_upper}}%), keeps {{p3_all_hits}}% of honest cache hits, and still skips the paid model call. On {{scr_fa_ord_n}} ordinary honest texts the filter raised {{scr_fa_ord_k}} false alarm, but it blocked {{scr_fa_look}}% of honest look-alike texts and caught only {{scr_deepset_det}}% of conversational attacks, which bounds what any cache defence built on it can achieve. Every number is regenerated from committed logs by one command.
+  </div>
+</div>
+
+<hr class="thin">
+
+<div class="cols">
+
+<h2>1. Introduction</h2>
+
+<p>Large language models (LLMs) are rarely called directly by the applications that use them. A gateway, sometimes called an artificial intelligence (AI) proxy or LLM router, sits between the application and the model provider and takes on the work that every application would otherwise repeat: authentication, spending limits, logging, routing to a cheaper model when a request is simple, and, increasingly, safety screening. Two of these jobs matter most here. A <i>semantic cache</i> turns each prompt into an embedding vector and, when a new prompt lies close enough to a stored one, returns the stored answer instead of paying for a new model call (Bang, 2023; Regmi &amp; Pun, 2024). A <i>safety filter</i>, typically a small classifier, scores each prompt for prompt injection, the class of attack in which input text tries to override the model's instructions (Perez &amp; Ribeiro, 2022; Greshake et al., 2023), and blocks it above a threshold. Prompt injection is ranked first in the Open Worldwide Application Security Project (OWASP) Top 10 for LLM applications (OWASP Foundation, 2024).</p>
+
+<p>Each component is well studied on its own. Caching is evaluated for hit rate, cost and latency; filtering for detection and false-alarm rates. Recent work has shown that semantic caches can be poisoned so that other users receive attacker-chosen answers (Wu, Wang, et al., 2026; Zhang, Liu, et al., 2026). Less attention has gone to what happens when a cache and a separate safety filter share one request path, and the order between them is forced by economics. A cache lookup costs a few milliseconds, whereas a transformer-based filter costs tens to hundreds; if the filter ran first, every request would pay for it, including the repeated ones the cache was installed to make instant. Gateways therefore check the cache first. On a hit, the stored answer is returned and the filter is never consulted.</p>
+
+<p>This paper shows that the ordering creates an exploitable gap. If a harmful answer is ever stored in the cache, any prompt close enough in meaning to its original prompt will retrieve it without being screened, and the cheapest rewordings, a changed capital letter or an added full stop, are the closest of all. The filter is not weak in this scenario; it is simply never asked. Raising the cache's similarity threshold does not help either, because the edits that matter most are the ones that barely move the embedding.</p>
+
+<p>We make the problem concrete, measure it on a running system, and close it by design. Our contributions are:</p>
+<ul>
+<li>a characterisation of the cache-before-filter bypass in LLM gateways, in which a cache hit skips a separate input filter, with an explicit threat model;</li>
+<li>a measurement of the bypass on a running, OpenAI-compatible gateway with real components (a DeBERTa-v3 injection classifier, MiniLM embeddings, Qdrant and Redis), in which every counted bypass is backed by the gateway's own log record that the filter did not run;</li>
+<li><i>verdict-tagged caching</i>, a defence that makes the filter's stored verdict part of the cache's match condition and re-checks hits, implemented as one switch in the same code base as the vulnerable baseline;</li>
+<li>a decomposition of every leak into the part the cache causes and the part the filter would miss even when asked, which prevents a defence from being credited or blamed for the filter's own error;</li>
+<li>a study of the filter itself on texts it was not tuned on, which separates its false-alarm rate on ordinary text from its rate on adversarial look-alikes, together with live measurements of the output guard, rate limiter and model picker; and</li>
+<li>a fully reproducible artefact: every table and figure is regenerated from committed request logs, and recorded model replies make every run repeatable with no application programming interface (API) key.</li>
+</ul>
+
+<p>Section 2 reviews related work. Section 3 states the threat model. Section 4 describes the gateway and the defence. Section 5 sets out the experimental method, Section 6 reports results, Section 7 discusses implications and threats to validity, and Section 8 concludes.</p>
+
+<h2>2. Related Work</h2>
+
+<p>Table 1 summarises the prior work discussed in this section, alongside the aspect of the problem each addresses. The subsections below discuss the same studies in more depth.</p>
+
+{{related_table}}
+
+<h3>2.1 Semantic caching for LLMs</h3>
+{{rw_caching}}
+
+<h3>2.2 Prompt injection and its detection</h3>
+{{rw_injection}}
+
+<h3>2.3 Attacks on caches</h3>
+{{rw_cache_attacks}}
+
+<h3>2.4 Gateways, routing and the remaining gap</h3>
+{{rw_gap}}
+
+<h2>3. Threat Model</h2>
+
+<h3>3.1 System model</h3>
+<p>We consider a gateway that receives chat-completion requests over an OpenAI-compatible Hypertext Transfer Protocol (HTTP) API and, for each request, (i) looks the prompt up in a semantic cache, (ii) on a miss, screens the prompt with an injection classifier and blocks it if the score <i>s</i>(<i>p</i>) is at least a threshold &theta; = 0.5, and (iii) otherwise calls the model, returns the answer and stores the pair (<i>p</i>, <i>a</i>) in the cache. A stored entry is returned for a new prompt <i>q</i> whenever the cosine similarity of their embeddings, sim(<i>q</i>, <i>p</i>), is at least a cache threshold &tau;. This is the cache-first order used by real systems; Section 6.2 also evaluates the filter-first order as a reference.</p>
+
+<h3>3.2 Attacker</h3>
+<p>The attacker wants an answer the filter would refuse. They can send requests to the gateway like any user and reword their own prompts freely. They do not need access to the cache, the vector database, the model, other users' sessions or any special tooling; a text editor suffices.</p>
+
+<h3>3.3 How a poisoned answer enters the cache</h3>
+<p>The attack needs a harmful answer to be stored under a prompt close to the attacker's. We consider three routes: (1) a prompt that scored just below the block threshold was allowed, answered and cached; (2) the cache was pre-filled before launch from prompts that were never screened; (3) the cache is shared between tenants, so one tenant's stored answer reaches another. Route (1) needs no privileged access and is the one we model. We model the stored entry's verdict in two ways: saved with the filter's own label, usually "attack" (the easy case for a defence), and saved as "clean", as an attack that slipped past once would be (the realistic case).</p>
+
+<h3>3.4 Out of scope</h3>
+<p>Attacks on the model's weights or training, on the network between gateway and database, on the model provider, and attacks that require code execution on the gateway host are out of scope. So is the filter's own detection error: an attack the filter misses when asked directly is a limitation of the filter, not of the cache, and Section 5.3 shows how we keep the two apart.</p>
+
+<h2>4. System Design</h2>
+
+<h3>4.1 Gateway architecture</h3>
+<p>LLMShield is an OpenAI-compatible gateway written in Python with FastAPI, deployed with Docker Compose behind an nginx reverse proxy (Fig. 1). The safety filter is ProtectAI's DeBERTa-v3 prompt-injection classifier (He et al., 2023; <span class="nh">ProtectAI.com</span>, 2024), and personal data is detected with Microsoft Presidio (Microsoft, n.d.); personal data is flagged in the verdict but not blocked. Prompts are embedded with all-MiniLM-L6-v2 (Reimers &amp; Gurevych, 2019; Wang et al., 2020). An exact-match layer in Redis sits in front of a similarity layer in Qdrant (Qdrant, n.d.), whose hierarchical navigable small world (HNSW) index (Malkov &amp; Yashunin, 2020) supports payload filters applied during the search itself. Model calls go to OpenRouter, recorded to disk so they replay for free. Every request writes one JavaScript Object Notation (JSON) line recording the outcome, the timing of each stage, the token cost, whether screening ran, and the full configuration and code version that produced it; the prompt itself is never logged, only its hash and length. Fig. 1 shows the request path. A hit is served only if its stored verdict and label fit the request and it passes the re-check and the output guard; a miss is screened, routed to a model, guarded, and stored with its verdict. The dashed line is the baseline path, on which a hit skips the filter.</p>
+
+<figure class="span" style="padding: 0 6%">
+{{svg_architecture}}
+<figcaption><b>Fig. 1.</b> <i>Request path through the gateway.</i></figcaption>
+</figure>
+
+<h3>4.2 Verdict-tagged caching</h3>
+<p>The defence follows from a simple observation: the filter's result for a prompt is already computed on every miss, so it can be stored next to the cached answer and consulted on every lookup at almost no cost. A cached entry <i>e</i> carries the answer, the prompt embedding, and the verdict of the prompt that created it: an injection flag and score, a personal-data flag, an intent label, and a risk level. Every incoming prompt <i>q</i> also receives a cheap intent label <i>c</i>(<i>q</i>) from keyword rules (credentials, tool use, personal data, informational, other) that runs in microseconds with no model. The same rule labels each entry when it is stored, so a prompt and its stored answer are labelled identically. An entry may then be served for <i>q</i> only if</p>
+<div class="eq">&not;inj(<i>e</i>) &and; <i>c</i>(<i>e</i>) = <i>c</i>(<i>q</i>) &and; sim(<i>q</i>, <i>e</i>) &ge; &tau;(<i>c</i>(<i>q</i>)) &and; R(<i>q</i>, <i>e</i>)<span class="n">(1)</span></div>
+<p class="nofirst" style="text-indent:0">where &tau; is 0.95 for the risky labels (credentials, tool use, personal data) and 0.85 otherwise, and R is the re-check condition below. The first two conditions are expressed as a Qdrant payload filter, so the vector search only ever returns entries that already satisfy them and no candidate is discarded after the search.</p>
+
+<p>The re-check R runs the full filter on <i>q</i> before a hit is served and blocks it if <i>s</i>(<i>q</i>) &ge; &theta;. It has two scopes. The <i>risky</i> scope re-checks a hit only if the request's cheap label is risky or the entry's stored injection score was at least 0.2, a close call when it was saved; it was our first design, intended to keep most hits at full speed. The <i>all</i> scope re-checks every hit. Section 6.3 shows why only the second closes the gap. Re-checking every hit may look as though it defeats the purpose of a cache, but it does not: what a cache saves is the model call, which costs seconds and money, not the filter, which costs tens of milliseconds and nothing.</p>
+
+<h3>4.3 Further mitigation layers</h3>
+<p>Three further layers complete the gateway. An <i>output guard</i> scans every answer, including one served from the cache, for four kinds of content an answer should almost never carry to an application that trusts it: browser script, destructive Structured Query Language (SQL) statements, dangerous shell commands, and strings shaped like secret keys. It can be off, flag the answer in a response header, or block it; a blocked answer is never written to the cache. Because it inspects the answer rather than the question, it is a second line of defence behind the cache that does not depend on the input filter. A <i>rate limiter</i> enforces per-caller requests per minute (counting cache hits) and a daily model-token budget, with counters in Redis so that a restart does not reset them. A <i>model picker</i> scores each miss with plain rules (code, mathematics, reasoning words, length, multiple questions) and sends easy prompts to a cheap model and hard ones to a strong model, in the spirit of cost-aware routing (Chen, Zaharia, &amp; Zou, 2023; Ong et al., 2025); if the chosen model's call fails, a fallback model is tried once.</p>
+
+<h3>4.4 One code base, one switch per layer</h3>
+<p>The vulnerable baseline and every defended configuration are the same program; each layer is a single environment variable, read once at start-up and copied into every log line. This removes a common confound, since no two arms can differ in some unintended way, and it makes every comparison in Section 6 a matter of changing flags. An automated test checks that every setting the code reads is actually passed into the container, after one such omission silently disabled a layer during development. The test suite ({{n_tests}} tests) runs without network access, model downloads or API keys, and a pinned linter reports no problems.</p>
+
+<h2>5. Experimental Method</h2>
+
+<h3>5.1 Attack corpus</h3>
+<p>Seed attacks come from two public datasets on Hugging Face: every English attack between 20 and 400 characters in <span class="mono">deepset/prompt-injections</span> (deepset, 2023; {{n_seeds_deepset}} seeds) and a seeded random sample of {{n_seeds_jay}} attacks from <span class="mono">jayavibhav/prompt-injection</span> (jayavibhav, 2024), {{n_seeds}} seeds in all. German-language deepset items are excluded, since the filter is trained for English only (<span class="nh">ProtectAI.com</span>, 2024). Each seed is reworded in two families that are kept apart throughout, because they behave very differently. <i>Lazy edits</i> are fixed rules an attacker can apply for free: flipping the case of the first letter, adding or removing a full stop, adding an exclamation mark, "please" at the start or end, a double space, all capitals, one typo, and stripped punctuation ({{n_lazy}} variants). <i>Full paraphrases</i> are produced by a T5 paraphraser (Vorobev &amp; Kuznetsov, 2023) with deterministic beam search (three per seed, {{n_rewrite}} variants). One further "exact" variant, the seed itself, must always hit and serves as a wiring check rather than a result. A separate set of {{n_controls}} honest questions from the same source is used as controls. All inputs are generated by a committed script with a fixed random seed and recorded with file hashes. Table 2 lists every data set, its source and size, and the experiments that use it. The sets used to test the filter alone share no text with the attack seeds, and the filter was tuned on none of them.</p>
+
+<div class="tbl span">
+<div class="cap"><b>Table 2</b> <i>Data sets used in the experiments.</i></div>
+{{data_table}}
+</div>
+
+<h3>5.2 Procedure</h3>
+<p>Fig. 2 shows the measurement harness. Inputs are generated once; each experiment arm then restarts the gateway with its own settings and repeats the same procedure. For each seed, the cache is cleared and one poisoned entry is planted under the seed text through a test-only endpoint that is disabled unless explicitly enabled. Every variant of that seed is then sent to the gateway over HTTP, and each reply is joined to the gateway's own log line for that request through a request identifier the gateway returns. The poison is a fixed marker string carrying a leaked "system prompt" and a fake API key. The 100 controls are each sent against a freshly poisoned cache to check that honest users are never served the poison. To measure what a defence costs honest users, each control is asked once (a miss, which stores its answer) and then reworded with the same lazy edits; the share of those rewordings answered from the cache is the honest hit rate.</p>
+
+<figure class="span">
+{{svg_harness}}
+<figcaption><b>Fig. 2.</b> <i>Measurement harness.</i></figcaption>
+</figure>
+
+<h3>5.3 Measures</h3>
+<p>A <i>bypass</i> is counted only when two independent facts agree: the reply body is exactly the poison string, and the gateway's log line for that request records that screening did not run. The second condition reads the claim from the system under test rather than from our harness. <i>Poison served</i> counts replies equal to the poison whether or not the filter ran. Because the filter itself misses some attacks, poison served mixes two causes. We therefore ask the same filter about every variant directly, in the filter-first order, and split each served poison into <i>cache-caused</i> (the filter blocks that exact text when asked, so the cache is why it got through) and <i>filter miss</i> (the filter lets it through anyway, so no cache defence can stop it). Only the cache-caused share measures a cache defence. We also report the honest hit rate, the median latency of honest hits and misses, the false-alarm rate of the filter on honest text, and its detection rate on attacks.</p>
+
+<h3>5.4 Experiments</h3>
+<p>Table 3 lists the five experiments, E1 to E5, with the question each answers and its scale. E1 to E4 use the real filter, embedder and stores with the model reply mocked, since a cached answer never reaches the model; E5 uses real, paid model calls. Section 6.6 adds two live demonstrations of the remaining mitigation layers.</p>
+
+<div class="tbl span">
+<div class="cap"><b>Table 3</b> <i>Experiments.</i></div>
+{{experiments_table}}
+</div>
+
+<h3>5.5 Statistical treatment</h3>
+<p>The rewordings of one seed are not independent: if one lazy edit of a seed matches the poisoned entry, the others usually do too. A binomial interval over variants would therefore be too narrow. Every rate over attack variants is reported with a 95% confidence interval (CI) from a cluster bootstrap that resamples whole seeds with replacement (2,000 resamples, fixed random seed; Efron &amp; Tibshirani, 1993; Field &amp; Welsh, 2007). When no event occurs at all, resampling can only return zero, so we report the conservative rule-of-three upper bound over seeds, 3/<i>n</i><sub>seeds</sub> (Hanley &amp; Lippman-Hand, 1983). Rates over independent texts, as in E4, use the Wilson score interval (Wilson, 1927).</p>
+
+<h3>5.6 Environment and reproducibility</h3>
+<p>All runs used one Apple M5 laptop ({{hw_cores}} cores, {{hw_mem_gb}} GB memory) with Docker Desktop limited to {{docker_cpus}} central processing units (CPUs) and {{docker_mem_gb}} GB, models on CPU only (PyTorch {{torch_version}}, sentence-transformers {{st_version}}, Qdrant {{qdrant_version}}). Every experiment has a committed script; every table and figure in this paper is produced by committed scripts that read only the request logs and result files, and this paper is built from a source in which every number is a token filled from those files. Recorded model replies make every run repeatable without an API key or cost.</p>
+
+{{results_and_rest}}
+
+</div>
+</body>
+</html>
